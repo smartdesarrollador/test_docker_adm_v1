@@ -1,10 +1,9 @@
-version: '3.8'
-
 services:
   angular-app:
     build: .
-    ports:
-      - "4201:4200"
+    container_name: angular-app
+    expose:
+      - "4200"
     volumes:
       - .:/app
       - /app/node_modules
@@ -14,6 +13,8 @@ services:
     command: sh -c "ng analytics off && ng serve --host 0.0.0.0 --port 4200 --poll 2000"
     stdin_open: true
     tty: true
+    networks:
+      - global
 
   # Optional: Add nginx for production builds
   nginx:
@@ -27,3 +28,9 @@ services:
       - angular-app
     profiles:
       - production
+    networks:
+      - global
+
+networks:
+  global:
+    external: true
