@@ -1,9 +1,9 @@
 services:
-  angular-app:
+  admin-angular-app:
     build: .
-    container_name: angular-app
+    container_name: admin-angular-app
     expose:
-      - "4200"
+      - '4200'
     volumes:
       - .:/app
       - /app/node_modules
@@ -20,12 +20,12 @@ services:
   nginx:
     image: nginx:alpine
     ports:
-      - "80:80"
+      - '80:80'
     volumes:
       - ./dist:/usr/share/nginx/html
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
-      - angular-app
+      - admin-angular-app
     profiles:
       - production
     networks:

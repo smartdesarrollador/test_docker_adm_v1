@@ -52,7 +52,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "allowedHosts": ["angular-app", "angular.local.test", "localhost"]
+            "allowedHosts": ["angular-app", "admin-angular-app", "angular.local.test", "temp_angular.local.test", "localhost"]
           },
           "configurations": {
             "production": {
